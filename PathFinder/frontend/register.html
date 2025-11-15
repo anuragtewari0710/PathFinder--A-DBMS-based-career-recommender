@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PathFinder - Register</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="auth-container">
+        <h1>🧭 PathFinder Registration</h1>
+        <p class="subtitle">Create your account to get personalized career recommendations</p>
+
+        <form id="registerForm">
+            <input type="text" id="regName" placeholder="Enter your full name" required>
+            <input type="email" id="regEmail" placeholder="Enter your email" required>
+            <input type="password" id="regPassword" placeholder="Create a password" required>
+
+            <button type="button" id="registerBtn">Register</button>
+            <p id="registerMessage" class="message"></p>
+
+            <p class="switch-text">
+                Already have an account? <a href="login.html">Login here</a>
+            </p>
+        </form>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        // Bind register button click
+        document.getElementById('registerBtn').addEventListener('click', registerUser);
+
+        // Prevent form reload on Enter key
+        document.getElementById('registerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            registerUser(e);
+        });
+    </script>
+
+</body>
+</html>

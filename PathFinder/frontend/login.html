@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PathFinder - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="auth-container">
+        <h1>🔐 PathFinder Login</h1>
+        <p class="subtitle">Access your dashboard and explore career recommendations</p>
+
+        <form id="loginForm">
+            <input type="email" id="loginEmail" placeholder="Enter your email" required>
+            <input type="password" id="loginPassword" placeholder="Enter your password" required>
+
+            <button type="button" id="loginBtn">Login</button>
+            <p id="loginMessage" class="message"></p>
+
+            <p class="switch-text">
+                Don’t have an account? <a href="register.html">Register here</a>
+            </p>
+        </form>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        // Bind login event safely
+        document.getElementById('loginBtn').addEventListener('click', loginUser);
+
+        // Also handle "Enter" key without page reload
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            loginUser(e);
+        });
+    </script>
+
+</body>
+</html>

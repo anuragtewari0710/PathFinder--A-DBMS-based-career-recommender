@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PathFinder - Career Recommendation System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <h1>🎯 PathFinder</h1>
+                <p>Your Career Guide</p>
+            </div>
+
+            <!-- Logged-in user info -->
+            <div class="user-info">
+                <span id="userNameDisplay"></span>
+                <button id="logoutBtn" class="btn-logout">Logout</button>
+            </div>
+        </header>
+
+        <!-- Upload Section -->
+        <section class="upload-section" id="uploadSection">
+            <div class="upload-card">
+                <h2>Upload Your Resume</h2>
+                <p>Get personalized career recommendations based on your skills and experience</p>
+                
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📄</div>
+                    <p>Drag & drop your resume here</p>
+                    <p class="or-text">or</p>
+                    <label for="fileInput" class="btn-upload">Choose File</label>
+                    <input type="file" id="fileInput" accept=".pdf,.docx" style="display: none;">
+                    <p class="file-info">Supported formats: PDF, DOCX (Max 16MB)</p>
+                </div>
+
+                <div id="fileName" class="file-name"></div>
+                
+                <button id="analyzeBtn" class="btn-analyze" style="display: none;">
+                    Analyze Resume
+                </button>
+            </div>
+        </section>
+
+        <!-- Loading Section -->
+        <section class="loading-section" id="loadingSection" style="display: none;">
+            <div class="loader"></div>
+            <p>Analyzing your resume...</p>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <!-- Resume Summary -->
+            <div class="summary-card">
+                <h2>Resume Analysis</h2>
+                <div id="resumeSummary"></div>
+            </div>
+
+            <!-- Career Recommendations -->
+            <div class="recommendations-card">
+                <h2>Recommended Careers</h2>
+                <div id="recommendationsList"></div>
+            </div>
+
+            <button class="btn-new-analysis" id="newAnalysisBtn">
+                Upload New Resume
+            </button>
+        </section>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        // Check if user is logged in
+        const currentUser = JSON.parse(localStorage.getItem('pathfinder_user'));
+        const userNameDisplay = document.getElementById('userNameDisplay');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        if (!currentUser) {
+            alert('⚠️ Please log in to continue.');
+            window.location.href = 'login.html';
+        } else {
+            // Display user's name
+            fetch(`http://localhost:5000/skills`) // dummy API to confirm server connection
+                .then(() => {
+                    userNameDisplay.textContent = "👤 Logged in as: " + (currentUser.name || "User");
+                })
+                .catch(() => {
+                    userNameDisplay.textContent = "👤 Logged in user";
+                });
+        }
+
+        // Logout button
+        logoutBtn.addEventListener('click', () => {
+            localStorage.removeItem('pathfinder_user');
+            alert('You have been logged out.');
+            window.location.href = 'login.html';
+        });
+    </script>
+</body>
+</html>
